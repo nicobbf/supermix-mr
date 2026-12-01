@@ -1,5 +1,29 @@
-# Vue 3 + Vite
+# Supermix Client
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Vue 3 single-page app using Vite, Vue Router, and Tailwind CSS.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Pages
+
+- `/` — landing page (`src/pages/LandingPage.vue`)
+- `/login` — API-backed sign-in (`src/pages/LoginPage.vue`)
+- `/dashboard` — authenticated dashboard (`src/pages/DashboardPage.vue`)
+
+## Project structure
+
+- `src/pages/` contains route-level views.
+- `src/components/` contains shared UI: buttons, cards, and the brand logo.
+- `src/router/` defines routes and the dashboard authentication guard.
+- `src/services/` contains API request and authentication logic.
+- `src/config/api.js` defines the API base URL and endpoint paths.
+- `src/style.css` imports Tailwind, defines theme tokens, and holds styles for the detailed landing illustration and dashboard visuals.
+
+## API configuration
+
+Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` to your backend API root. The current example points to `http://127.0.0.1:8000/api`.
+
+## Commands
+
+- `npm install` installs dependencies.
+- `npm run dev` starts the development server.
+- `npm run build` creates a production build.
+- `npm run preview` previews the production build.
