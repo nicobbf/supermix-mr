@@ -11,9 +11,9 @@ const props = defineProps({
 const variants = {
   default: 'min-w-0 rounded-lg border border-line bg-white',
   metric: 'min-h-[132px] rounded-lg border border-line bg-white p-[16px_18px_14px]',
-  featured: 'min-h-[132px] rounded-lg border border-[#e1ebd4] bg-gradient-to-br from-[#fbfdf7] to-[#f6f9ef] p-[16px_18px_14px]',
+  featured: 'min-h-[132px] rounded-lg border border-[#e5e0f2] bg-gradient-to-br from-[#fbfaff] to-[#f4f1fb] p-[16px_18px_14px]',
   panel: 'min-w-0 min-h-[254px] rounded-lg border border-line bg-white',
-  focus: 'relative min-w-0 overflow-hidden rounded-lg border border-line bg-[#eef4e5] p-5',
+  focus: 'relative min-w-0 overflow-hidden rounded-lg border border-line bg-[#f1eff8] p-5',
 }
 
 const classes = computed(() => [

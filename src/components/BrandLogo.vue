@@ -8,7 +8,7 @@ defineProps({
 
 <template>
   <RouterLink class="brand" :class="{ 'brand-light': light }" to="/">
-    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img class="brand-logo" src="/img/core-img/logo.png" alt="" />
     <span>supermix</span>
   </RouterLink>
 </template>
