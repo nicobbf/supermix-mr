@@ -2,11 +2,6 @@
 import BaseButton from '../components/BaseButton.vue'
 import BrandLogo from '../components/BrandLogo.vue'
 
-const todayLabel = new Intl.DateTimeFormat('en-US', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-}).format(new Date()).toUpperCase()
 </script>
 
 <template>
@@ -36,16 +31,9 @@ const todayLabel = new Intl.DateTimeFormat('en-US', {
         <div class="art-sun"></div>
         <div class="floating-note note-top"><span class="note-check">✓</span><span><b>Nice progress</b><small>Everything is moving</small></span></div>
         <div class="floating-note note-bottom"><span class="note-avatar">J</span><span><b>Jordan</b><small>just wrapped a task</small></span><span class="note-time">now</span></div>
-        <div class="mock-window">
-          <div class="mock-top"><div class="mock-brand"><span class="brand-mark brand-mark-small"><i></i><i></i><i></i></span>supermix</div><div class="mock-user">J</div></div>
-          <div class="mock-body">
-            <div class="mock-greeting"><div><span>{{ todayLabel }}</span><b>Your day,<br />in good shape.</b></div><div class="mock-weather">☼ <small>clear skies</small></div></div>
-            <div class="mock-stat-row"><div><span>IN MOTION</span><b>08</b><i class="mock-meter"><em></em></i></div><div><span>DONE THIS WEEK</span><b>16</b><i class="mock-lines"><em></em><em></em><em></em></i></div></div>
-            <div class="mock-list-title"><span>UP NEXT</span><span>View all <b>↗</b></span></div>
-            <div class="mock-task"><span class="task-box"></span><span>Review new requests</span><span class="task-pill pill-lilac">Today</span></div>
-            <div class="mock-task"><span class="task-box task-box-checked">✓</span><span class="task-done">Send the weekly update</span><span class="task-pill pill-green">Done</span></div>
-            <div class="mock-task"><span class="task-box"></span><span>Team check-in</span><span class="task-pill pill-peach">2:30</span></div>
-          </div>
+        <div class="hero-photo-frame">
+          <img src="/img/features/feature-3.jpg" alt="Concrete mixer truck operating at a construction site" />
+          <div class="photo-status"><span></span><div><small>FIELD STATUS</small><b>Workday in motion</b></div></div>
         </div>
         <div class="art-stamp"><span>GOOD<br />THINGS<br />IN MOTION</span><b>↗</b></div>
       </div>

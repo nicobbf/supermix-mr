@@ -48,6 +48,7 @@ async function signIn() {
         <p>One calm place to keep your day, your team, and your next move in sync.</p>
       </div>
       <div class="auth-story-foot"><span class="status-dot"></span> A clearer day starts here</div>
+      <img class="auth-story-image" src="/img/core-img/about1.png" alt="Construction team reviewing a project" />
       <div class="story-orbit orbit-one"></div>
       <div class="story-orbit orbit-two"></div>
     </section>

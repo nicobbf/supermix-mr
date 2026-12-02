@@ -115,6 +115,7 @@ onMounted(loadCurrentUser)
           </BaseCard>
 
           <BaseCard variant="focus">
+            <img class="focus-photo" src="/img/core-img/cards-bg.png" alt="Construction team on an active building site" />
             <div class="focus-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow">A MOMENT TO FOCUS</span>
             <h2>Small steps make<br />good momentum.</h2>
