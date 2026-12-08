@@ -2,7 +2,6 @@
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseButton from '../components/BaseButton.vue'
-import BaseCard from '../components/BaseCard.vue'
 import BrandLogo from '../components/BrandLogo.vue'
 import { authApi, clearAuthToken, getAuthToken } from '../services/auth'
 
@@ -41,89 +40,92 @@ onMounted(loadCurrentUser)
 </script>
 
 <template>
-  <main class="dashboard-page grid min-h-screen grid-cols-[226px_minmax(0,1fr)] bg-paper text-ink max-[900px]:grid-cols-[190px_minmax(0,1fr)] max-[680px]:block">
-    <aside class="dashboard-sidebar">
+  <main class="dashboard-page simple-dashboard">
+    <aside class="simple-sidebar">
       <BrandLogo />
-      <div class="sidebar-label">WORKSPACE</div>
-      <div class="sidebar-item sidebar-item-active"><span class="nav-icon" aria-hidden="true">◫</span> Overview</div>
-      <div class="sidebar-bottom">
-        <div class="sidebar-profile">
-          <div class="avatar">{{ (user?.name || 'S').charAt(0).toUpperCase() }}</div>
-          <div class="profile-copy"><strong>{{ user?.name || 'Your workspace' }}</strong><span>{{ user?.email || 'Workspace member' }}</span></div>
+
+      <nav class="simple-nav" aria-label="Workspace navigation">
+        <a class="simple-nav-item active" href="#" aria-current="page">
+          <span aria-hidden="true">⌂</span> Overview
+        </a>
+        <a class="simple-nav-item" href="#recent">
+          <span aria-hidden="true">▦</span> Requests
+        </a>
+        <a class="simple-nav-item" href="#summary">
+          <span aria-hidden="true">◷</span> Activity
+        </a>
+      </nav>
+
+      <div class="simple-profile">
+        <div class="simple-avatar">{{ (user?.name || 'S').charAt(0).toUpperCase() }}</div>
+        <div>
+          <strong>{{ user?.name || 'Your workspace' }}</strong>
+          <span>{{ user?.email || 'Workspace member' }}</span>
         </div>
-        <BaseButton variant="ghost" size="nav" class="signout-button" @click="signOut"><span aria-hidden="true">↗</span> Sign out</BaseButton>
+        <button class="simple-signout" type="button" @click="signOut" aria-label="Sign out">↗</button>
       </div>
     </aside>
 
-    <section class="dashboard-main">
-      <header class="dashboard-header">
-        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
-        <div class="header-date"><span class="date-dot"></span> Your workspace is up to date</div>
+    <section class="simple-main">
+      <header class="simple-header">
+        <span>Overview</span>
+        <div><i aria-hidden="true"></i> Workspace is up to date</div>
       </header>
 
-      <div class="dashboard-content mx-auto w-full max-w-[1050px] px-[clamp(25px,5vw,68px)] pt-12 max-[900px]:pt-[38px] max-[680px]:px-[18px] max-[680px]:pt-[30px]">
-        <div class="dashboard-title-row">
+      <div class="simple-content">
+        <div class="simple-title-row">
           <div>
-            <span class="eyebrow">{{ todayLabel }}</span>
-            <h1>Good morning<span class="title-period">.</span></h1>
-            <p class="dashboard-subtitle">Here’s a little snapshot of what’s moving.</p>
+            <p>{{ todayLabel }}</p>
+            <h1>Good morning.</h1>
           </div>
           <BaseButton to="/login" variant="dark" size="compact">Your account <span aria-hidden="true">↗</span></BaseButton>
         </div>
 
-        <section class="stats-grid" aria-label="Workspace summary">
-          <BaseCard variant="featured" class="stat-card max-[680px]:col-span-full max-[680px]:min-h-[117px] max-[680px]:p-[13px]">
-            <div class="stat-top"><span>Open requests</span><span class="stat-symbol">↗</span></div>
-            <div class="stat-value">12</div>
-            <div class="stat-caption"><span class="mini-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> A steady pace this week</div>
-          </BaseCard>
-          <BaseCard variant="metric" class="stat-card max-[680px]:min-h-[117px] max-[680px]:p-[13px]">
-            <div class="stat-top"><span>In progress</span><span class="stat-symbol stat-symbol-muted">◷</span></div>
-            <div class="stat-value">08</div>
-            <div class="stat-caption"><span class="caption-mark">●</span> Moving along nicely</div>
-          </BaseCard>
-          <BaseCard variant="metric" class="stat-card max-[680px]:min-h-[117px] max-[680px]:p-[13px]">
-            <div class="stat-top"><span>Completed</span><span class="stat-symbol stat-symbol-muted">✓</span></div>
-            <div class="stat-value">24</div>
-            <div class="stat-caption"><span class="caption-mark">↗</span> This month so far</div>
-          </BaseCard>
+        <section id="summary" class="simple-summary" aria-label="Workspace summary">
+          <article>
+            <div class="summary-top"><span>Open requests</span><span class="summary-index">01</span></div>
+            <strong>12</strong>
+            <p>3 added this week</p>
+          </article>
+          <article>
+            <div class="summary-top"><span>In progress</span><span class="summary-index">02</span></div>
+            <strong>08</strong>
+            <p>Moving along</p>
+          </article>
+          <article>
+            <div class="summary-top"><span>Completed</span><span class="summary-index">03</span></div>
+            <strong>24</strong>
+            <p>This month</p>
+          </article>
         </section>
 
-        <section class="overview-grid">
-          <BaseCard variant="panel" class="panel activity-panel p-[18px_19px_8px] max-[680px]:min-h-0 max-[680px]:p-[15px_13px_7px]">
-            <div class="panel-heading">
-              <div><span class="eyebrow">THE LATEST</span><h2>Recent activity</h2></div>
-              <span class="panel-count">03 updates</span>
+        <section id="recent" class="recent-section">
+          <div class="recent-heading">
+            <div>
+              <p>Recent</p>
+              <h2>Latest activity</h2>
             </div>
-            <div class="activity-list">
-              <div class="activity-row">
-                <div class="activity-icon activity-icon-orange">↗</div>
-                <div class="activity-copy"><strong>Request #1048 moved forward</strong><span>Updated by Jordan Lee</span></div>
-                <time>12 min ago</time>
-              </div>
-              <div class="activity-row">
-                <div class="activity-icon activity-icon-lilac">＋</div>
-                <div class="activity-copy"><strong>A new request is ready to review</strong><span>Added by Sam Rivera</span></div>
-                <time>1 hour ago</time>
-              </div>
-              <div class="activity-row">
-                <div class="activity-icon activity-icon-peach">✓</div>
-                <div class="activity-copy"><strong>Request #1039 was completed</strong><span>Updated by Taylor Kim</span></div>
-                <time>Yesterday</time>
-              </div>
-            </div>
-          </BaseCard>
+            <button type="button">View all <span aria-hidden="true">→</span></button>
+          </div>
 
-          <BaseCard variant="focus">
-            <img class="focus-photo" src="/img/core-img/cards-bg.png" alt="Construction team on an active building site" />
-            <div class="focus-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="eyebrow">A MOMENT TO FOCUS</span>
-            <h2>Small steps make<br />good momentum.</h2>
-            <p>You have a few things in motion. Take them one at a time and keep the day feeling manageable.</p>
-            <div class="focus-footer"><span class="focus-sparkle">✳</span><span>Keep your rhythm</span></div>
-          </BaseCard>
+          <div class="simple-activity-list">
+            <article>
+              <span class="activity-status red" aria-hidden="true">↗</span>
+              <div><strong>Request #1048 moved forward</strong><p>Updated by Jordan Lee</p></div>
+              <time>12 min ago</time>
+            </article>
+            <article>
+              <span class="activity-status blue" aria-hidden="true">＋</span>
+              <div><strong>A new request is ready to review</strong><p>Added by Sam Rivera</p></div>
+              <time>1 hour ago</time>
+            </article>
+            <article>
+              <span class="activity-status green" aria-hidden="true">✓</span>
+              <div><strong>Request #1039 was completed</strong><p>Updated by Taylor Kim</p></div>
+              <time>Yesterday</time>
+            </article>
+          </div>
         </section>
-        <footer class="dashboard-footer"><span>Supermix workspace</span><span>Made for a clearer workday <b>✳</b></span></footer>
       </div>
     </section>
   </main>
