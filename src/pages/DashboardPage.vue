@@ -97,7 +97,7 @@ onMounted(loadCurrentUser)
             </div>
             <div class="activity-list">
               <div class="activity-row">
-                <div class="activity-icon activity-icon-green">↗</div>
+                <div class="activity-icon activity-icon-orange">↗</div>
                 <div class="activity-copy"><strong>Request #1048 moved forward</strong><span>Updated by Jordan Lee</span></div>
                 <time>12 min ago</time>
               </div>

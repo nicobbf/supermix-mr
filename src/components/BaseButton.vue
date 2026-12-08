@@ -19,15 +19,15 @@ const sizeClasses = {
   round: 'h-[42px] min-h-0 w-[42px] gap-0 rounded-full p-0 text-[15px]',
 }
 const variantClasses = {
-  primary: 'border-transparent bg-brand-blue text-white shadow-[0_5px_15px_rgba(35,0,128,0.18)] hover:bg-brand-blue-dark',
-  outline: 'border-[#e2deed] bg-transparent text-ink hover:border-brand-blue hover:bg-white',
+  primary: 'border-transparent bg-brand-red text-white shadow-[0_5px_15px_rgba(255,0,0,0.16)] hover:bg-brand-red-dark',
+  outline: 'border-[#f0dddd] bg-transparent text-ink hover:border-brand-red hover:bg-white',
   dark: 'border-transparent bg-ink text-white hover:bg-[#302a45]',
-  ghost: 'border-transparent bg-transparent text-[#777383] hover:bg-[#f1eff8] hover:text-[#302a45]',
-  circle: 'border-[#e2deed] bg-transparent text-brand-blue hover:border-brand-blue hover:bg-[#f1eff8]',
+  ghost: 'border-transparent bg-transparent text-[#776f67] hover:bg-[#fff0f0] hover:text-[#8f0000]',
+  circle: 'border-[#e9ded3] bg-transparent text-brand-blue hover:border-brand-blue hover:bg-[#f0eef8]',
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center rounded-[7px] border font-bold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue-dark disabled:cursor-not-allowed disabled:opacity-60',
+  'inline-flex items-center justify-center rounded-[7px] border font-bold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60',
   sizeClasses[props.size] || sizeClasses.default,
   variantClasses[props.variant] || variantClasses.primary,
 ])

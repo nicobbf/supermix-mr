@@ -13,6 +13,7 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: () => import('../pages/LoginPage.vue'),
+      meta: { guestOnly: true },
     },
     {
       path: '/dashboard',
@@ -31,8 +32,14 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  if (to.meta.requiresAuth && !getAuthToken()) {
+  const token = getAuthToken()
+
+  if (to.meta.requiresAuth && !token) {
     return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  if (to.meta.guestOnly && token) {
+    return { name: 'dashboard' }
   }
 })
 
