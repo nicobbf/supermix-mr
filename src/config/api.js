@@ -8,5 +8,6 @@ export const apiConfig = {
     login: '/auth/login',
     logout: '/auth/logout',
     currentUser: '/auth/me',
+    mr: '/mr',
   },
 }

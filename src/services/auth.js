@@ -14,7 +14,7 @@ export function clearAuthToken() {
   sessionStorage.removeItem(tokenKey)
 }
 
-async function request(path, { token, ...options } = {}) {
+export async function apiRequest(path, { token, ...options } = {}) {
   let response
 
   try {
@@ -45,20 +45,20 @@ async function request(path, { token, ...options } = {}) {
 
 export const authApi = {
   login(email, password) {
-    return request(apiConfig.endpoints.login, {
+    return apiRequest(apiConfig.endpoints.login, {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     })
   },
 
   logout(token) {
-    return request(apiConfig.endpoints.logout, {
+    return apiRequest(apiConfig.endpoints.logout, {
       method: 'POST',
       token,
     })
   },
 
   currentUser(token) {
-    return request(apiConfig.endpoints.currentUser, { token })
+    return apiRequest(apiConfig.endpoints.currentUser, { token })
   },
 }
